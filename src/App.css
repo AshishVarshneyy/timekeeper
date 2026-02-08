@@ -1,0 +1,31 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #000000;
+}
+
+.app-titlebar {
+  height: 52px;
+  background: linear-gradient(to bottom, #1c1c1e, #000000);
+  -webkit-app-region: drag;
+  border-bottom: 1px solid #2c2c2e;
+}
+
+.app-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background: #000000;
+  transition: all 0.3s ease;
+}
+
+.main-content.full-width {
+  width: 100%;
+}

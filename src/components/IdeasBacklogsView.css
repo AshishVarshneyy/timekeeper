@@ -1,0 +1,253 @@
+.ideas-backlogs-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ideas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #2c2c2e;
+}
+
+.ideas-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #1c1c1e;
+  border: 1px solid #3a3a3c;
+  border-radius: 8px;
+  color: #98989d;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+.filter-btn.active {
+  background: #0a84ff;
+  border-color: #0a84ff;
+  color: #ffffff;
+}
+
+.ideas-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.workflow-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: #1c1c1e;
+  border-radius: 12px;
+  border: 1px solid #2c2c2e;
+  margin-bottom: 24px;
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #2c2c2e;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.step-icon {
+  font-size: 16px;
+}
+
+.arrow {
+  font-size: 20px;
+  color: #636366;
+}
+
+.ideas-list {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  align-content: start;
+}
+
+.empty-ideas {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  gap: 16px;
+  color: #636366;
+}
+
+.empty-ideas h3 {
+  font-size: 20px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.empty-ideas p {
+  font-size: 15px;
+  margin: 0;
+}
+
+.idea-card {
+  background: #1c1c1e;
+  border: 1px solid #2c2c2e;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.idea-card:hover {
+  background: #2c2c2e;
+  border-color: #3a3a3c;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.idea-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.idea-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.idea-badge,
+.backlog-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.idea-badge {
+  background: rgba(255, 204, 0, 0.15);
+  color: #ffcc00;
+  border: 1px solid rgba(255, 204, 0, 0.3);
+}
+
+.backlog-badge {
+  background: rgba(142, 142, 147, 0.15);
+  color: #8e8e93;
+  border: 1px solid rgba(142, 142, 147, 0.3);
+}
+
+.pick-for-today-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #ff9500, #ff6b00);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(255, 149, 0, 0.3);
+}
+
+.pick-for-today-btn:hover {
+  background: linear-gradient(135deg, #ff6b00, #ff9500);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4);
+}
+
+.idea-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+}
+
+.idea-project {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(10, 132, 255, 0.15);
+  color: #0a84ff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid rgba(10, 132, 255, 0.3);
+  width: fit-content;
+}
+
+.idea-description {
+  font-size: 14px;
+  color: #98989d;
+  line-height: 1.5;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.idea-meta {
+  font-size: 13px;
+  color: #636366;
+  padding-top: 12px;
+  border-top: 1px solid #2c2c2e;
+}
+
+/* Custom scrollbar */
+.ideas-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ideas-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ideas-list::-webkit-scrollbar-thumb {
+  background: #3a3a3c;
+  border-radius: 4px;
+}
+
+.ideas-list::-webkit-scrollbar-thumb:hover {
+  background: #48484a;
+}

@@ -297,9 +297,19 @@ ipcMain.handle('get-tasks-by-date', (event, date) => {
 ipcMain.handle('create-task', (event, taskData) => {
   try {
     const { title, project_id, description, links, document_links, working_notes, is_idea, is_backlog } = taskData;
+    // Use local time (not UTC) to match user's timezone
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    const localDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+    
     db.run(
-      'INSERT INTO tasks (title, project_id, description, links, document_links, working_notes, is_idea, is_backlog, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime("now"))',
-      [title, project_id || null, description, links, document_links, working_notes || '', is_idea ? 1 : 0, is_backlog ? 1 : 0]
+      'INSERT INTO tasks (title, project_id, description, links, document_links, working_notes, is_idea, is_backlog, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      [title, project_id || null, description, links, document_links, working_notes || '', is_idea ? 1 : 0, is_backlog ? 1 : 0, localDateTime]
     );
     const result = db.exec('SELECT last_insert_rowid() as id')[0];
     const id = result.values[0][0];

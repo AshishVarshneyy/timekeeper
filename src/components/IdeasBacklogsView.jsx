@@ -115,16 +115,16 @@ function IdeasBacklogsView({ tasks, onTasksChange }) {
               <div key={task.id} className="idea-card">
                 <div className="idea-header">
                   <div className="idea-badges">
-                    {task.is_idea && (
+                    {task.is_idea ? (
                       <span className="idea-badge">
                         <Lightbulb size={14} /> Idea
                       </span>
-                    )}
-                    {task.is_backlog && (
+                    ) : null}
+                    {task.is_backlog ? (
                       <span className="backlog-badge">
                         <Archive size={14} /> Backlog
                       </span>
-                    )}
+                    ) : null}
                   </div>
                   <button 
                     className="pick-for-today-btn"

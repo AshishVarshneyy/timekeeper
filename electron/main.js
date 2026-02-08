@@ -296,10 +296,10 @@ ipcMain.handle('get-tasks-by-date', (event, date) => {
 
 ipcMain.handle('create-task', (event, taskData) => {
   try {
-    const { title, project_id, description, links, document_links, working_notes } = taskData;
+    const { title, project_id, description, links, document_links, working_notes, is_idea, is_backlog } = taskData;
     db.run(
-      'INSERT INTO tasks (title, project_id, description, links, document_links, working_notes, created_at) VALUES (?, ?, ?, ?, ?, ?, datetime("now"))',
-      [title, project_id || null, description, links, document_links, working_notes || '']
+      'INSERT INTO tasks (title, project_id, description, links, document_links, working_notes, is_idea, is_backlog, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime("now"))',
+      [title, project_id || null, description, links, document_links, working_notes || '', is_idea ? 1 : 0, is_backlog ? 1 : 0]
     );
     const result = db.exec('SELECT last_insert_rowid() as id')[0];
     const id = result.values[0][0];
@@ -313,10 +313,10 @@ ipcMain.handle('create-task', (event, taskData) => {
 
 ipcMain.handle('update-task', (event, taskData) => {
   try {
-    const { id, title, project_id, description, links, document_links, working_notes } = taskData;
+    const { id, title, project_id, description, links, document_links, working_notes, is_idea, is_backlog } = taskData;
     db.run(
-      'UPDATE tasks SET title = ?, project_id = ?, description = ?, links = ?, document_links = ?, working_notes = ? WHERE id = ?',
-      [title, project_id || null, description, links, document_links, working_notes || '', id]
+      'UPDATE tasks SET title = ?, project_id = ?, description = ?, links = ?, document_links = ?, working_notes = ?, is_idea = ?, is_backlog = ? WHERE id = ?',
+      [title, project_id || null, description, links, document_links, working_notes || '', is_idea ? 1 : 0, is_backlog ? 1 : 0, id]
     );
     saveDatabase();
     return { id, ...taskData };

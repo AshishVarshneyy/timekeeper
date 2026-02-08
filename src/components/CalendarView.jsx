@@ -362,17 +362,16 @@ function CalendarView({ tasks, selectedDate, onDateChange, viewMode, onViewModeC
                     <div className="working-notes-header">
                       <span>📝 Working Notes</span>
                       <div className="notes-header-actions">
-                        {(editingNotes[task.id] !== true) && (!task.completed) && (
+                        {(!editingNotes[task.id] && !task.completed) ? (
                           <button
                             className="notes-edit-btn"
                             onClick={() => handleNotesEdit(task.id)}
                           >
                             <Edit2 size={14} /> Edit
                           </button>
-                        )}
-                        {task.completed && (
+                        ) : task.completed ? (
                           <span className="locked-label">🔒 Locked</span>
-                        )}
+                        ) : null}
                       </div>
                     </div>
                     {editingNotes[task.id] ? (

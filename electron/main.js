@@ -426,6 +426,54 @@ ipcMain.handle('pick-task-for-today', (event, taskId) => {
   }
 });
 
+// Generate standup report with Anthropic AI
+ipcMain.handle('generate-standup', async (event, { tasks, apiKey }) => {
+  try {
+    const Anthropic = require('@anthropic-ai/sdk');
+    const anthropic = new Anthropic({ apiKey });
+    
+    // Prepare task data for AI
+    const taskSummaries = tasks.map(task => {
+      return `
+Task: ${task.title}
+Project: ${task.project_title || 'No project'}
+Status: ${task.completed ? 'Completed ✅' : 'In Progress 🔄'}
+Description: ${task.description || 'No description'}
+Working Notes: ${task.working_notes || 'No notes'}
+---`;
+    }).join('\n');
+    
+    const systemPrompt = `You are a professional standup report generator. Based on the task data provided, generate a clear, concise, and well-structured standup report. Include:
+1. Summary of work completed
+2. Current work in progress
+3. Key achievements and highlights
+4. Any blockers or challenges (if applicable)
+
+Format the report professionally with proper sections and bullet points.`;
+
+    const message = await anthropic.messages.create({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 2048,
+      system: systemPrompt,
+      messages: [{
+        role: 'user',
+        content: `Generate a standup report based on these tasks:\n\n${taskSummaries}`
+      }]
+    });
+    
+    return {
+      success: true,
+      report: message.content[0].text
+    };
+  } catch (error) {
+    console.error('Error generating standup:', error);
+    return {
+      success: false,
+      error: error.message || 'Failed to generate standup report'
+    };
+  }
+});
+
 // Open external links
 ipcMain.handle('open-external-link', (event, url) => {
   try {

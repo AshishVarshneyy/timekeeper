@@ -48,6 +48,7 @@
     "wait-on": "^7.2.0"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.20.0",
     "lucide-react": "^0.309.0",
     "react": "^18.2.0",
     "react-calendar": "^4.7.0",

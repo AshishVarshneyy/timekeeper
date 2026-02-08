@@ -18,6 +18,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   toggleTaskCompletion: (taskId, completed) => ipcRenderer.invoke('toggle-task-completion', taskId, completed),
   pickTaskForToday: (taskId) => ipcRenderer.invoke('pick-task-for-today', taskId),
   
+  // AI Standup Generation
+  generateStandup: (data) => ipcRenderer.invoke('generate-standup', data),
+  
   // External links
   openExternalLink: (url) => ipcRenderer.invoke('open-external-link', url),
 });

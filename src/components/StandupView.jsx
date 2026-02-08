@@ -1,11 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Presentation, Calendar as CalendarIcon, Sparkles } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import { Presentation, Calendar as CalendarIcon, Sparkles, Copy, Download } from 'lucide-react';
 import './StandupView.css';
 
 function StandupView({ tasks }) {
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [selectedTasks, setSelectedTasks] = useState([]);
+  const [apiKey, setApiKey] = useState('');
+  const [generatedReport, setGeneratedReport] = useState('');
+  const [isGenerating, setIsGenerating] = useState(false);
 
   useEffect(() => {
     // Set default to last 7 days
@@ -15,6 +19,12 @@ function StandupView({ tasks }) {
     
     setEndDate(today.toISOString().split('T')[0]);
     setStartDate(weekAgo.toISOString().split('T')[0]);
+    
+    // Load saved API key
+    const savedKey = localStorage.getItem('anthropic_api_key');
+    if (savedKey) {
+      setApiKey(savedKey);
+    }
   }, []);
 
   useEffect(() => {
@@ -36,6 +46,55 @@ function StandupView({ tasks }) {
     });
 
     setSelectedTasks(filtered);
+  };
+
+  const handleGenerateReport = async () => {
+    if (!apiKey.trim()) {
+      alert('Please enter your Anthropic API key');
+      return;
+    }
+
+    if (selectedTasks.length === 0) {
+      alert('No tasks in the selected date range');
+      return;
+    }
+
+    setIsGenerating(true);
+    try {
+      // Save API key for future use
+      localStorage.setItem('anthropic_api_key', apiKey);
+      
+      const result = await window.electronAPI.generateStandup({
+        tasks: selectedTasks,
+        apiKey: apiKey
+      });
+
+      if (result.success) {
+        setGeneratedReport(result.report);
+      } else {
+        alert('Error: ' + result.error);
+      }
+    } catch (error) {
+      console.error('Error generating report:', error);
+      alert('Failed to generate standup report');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
+  const copyToClipboard = () => {
+    navigator.clipboard.writeText(generatedReport);
+    alert('✅ Report copied to clipboard!');
+  };
+
+  const downloadReport = () => {
+    const blob = new Blob([generatedReport], { type: 'text/markdown' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `standup-report-${new Date().toISOString().split('T')[0]}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
   };
 
   const getStatusText = (task) => {
@@ -89,6 +148,21 @@ function StandupView({ tasks }) {
         </div>
       </div>
 
+      <div className="api-key-section">
+        <label htmlFor="api-key">Anthropic API Key</label>
+        <input
+          type="password"
+          id="api-key"
+          value={apiKey}
+          onChange={(e) => setApiKey(e.target.value)}
+          placeholder="sk-ant-..."
+          className="api-key-input"
+        />
+        <p className="api-key-hint">
+          Get your API key from <a href="#" onClick={(e) => { e.preventDefault(); window.electronAPI.openExternalLink('https://console.anthropic.com/'); }}>console.anthropic.com</a>
+        </p>
+      </div>
+
       <div className="standup-content">
         <div className="tasks-preview-section">
           <h3 className="section-header">
@@ -135,19 +209,52 @@ function StandupView({ tasks }) {
         </div>
 
         <div className="ai-generation-section">
-          <div className="coming-soon-card">
-            <Sparkles size={48} className="ai-icon" />
-            <h3>AI Standup Generation</h3>
-            <p>Coming Soon!</p>
-            <div className="feature-description">
-              This feature will analyze your tasks and generate a professional standup report using AI.
-              You'll be able to export it and share with your team.
+          {!generatedReport ? (
+            <div className="generation-card">
+              <Sparkles size={48} className="ai-icon" />
+              <h3>AI Standup Generation</h3>
+              <p className="ai-description">
+                Click the button below to generate a professional standup report using Claude AI.
+              </p>
+              <button 
+                className="generate-btn" 
+                onClick={handleGenerateReport}
+                disabled={isGenerating || !apiKey || selectedTasks.length === 0}
+              >
+                {isGenerating ? (
+                  <>
+                    <Sparkles size={18} className="spinning" />
+                    Generating...
+                  </>
+                ) : (
+                  <>
+                    <Sparkles size={18} />
+                    Generate Standup Report
+                  </>
+                )}
+              </button>
             </div>
-            <button className="coming-soon-btn" disabled>
-              <Sparkles size={18} />
-              Generate Standup Report
-            </button>
-          </div>
+          ) : (
+            <div className="report-display">
+              <div className="report-header">
+                <h3>📝 Generated Report</h3>
+                <div className="report-actions">
+                  <button className="report-action-btn" onClick={copyToClipboard}>
+                    <Copy size={16} /> Copy
+                  </button>
+                  <button className="report-action-btn" onClick={downloadReport}>
+                    <Download size={16} /> Download
+                  </button>
+                  <button className="report-action-btn" onClick={() => setGeneratedReport('')}>
+                    Regenerate
+                  </button>
+                </div>
+              </div>
+              <div className="report-content">
+                <ReactMarkdown>{generatedReport}</ReactMarkdown>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>

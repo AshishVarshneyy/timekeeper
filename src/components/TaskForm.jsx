@@ -90,14 +90,15 @@ function TaskForm({ projects, onSubmit, onClose, editTask, existingTasks }) {
       return;
     }
     
-    // Check for duplicate title (exclude current task if editing)
+    // Check for duplicate title within the same project (exclude current task if editing)
     const duplicateTask = existingTasks?.find(task =>
       task.title.toLowerCase() === formData.title.trim().toLowerCase() &&
+      task.project_id === parseInt(formData.project_id) &&
       task.id !== formData.id
     );
     
     if (duplicateTask) {
-      alert('A task with this title already exists. Please use a unique title.');
+      alert('A task with this title already exists in this project. Please use a unique title within the project.');
       return;
     }
     

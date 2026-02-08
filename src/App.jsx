@@ -91,6 +91,10 @@ function App() {
     }
   };
 
+  const handleUpdateProject = async () => {
+    await loadProjects();
+  };
+
   const handleDeleteProject = async (projectId) => {
     try {
       await window.electronAPI.deleteProject(projectId);
@@ -191,6 +195,7 @@ function App() {
               onTaskDelete={handleDeleteTask}
               onTasksChange={loadTasks}
               onDeleteProject={handleDeleteProject}
+              onUpdateProject={handleUpdateProject}
             />
           ) : null}
         </main>

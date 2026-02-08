@@ -222,6 +222,17 @@ ipcMain.handle('create-project', (event, { title, description }) => {
   }
 });
 
+ipcMain.handle('update-project', (event, { id, title, description }) => {
+  try {
+    db.run('UPDATE projects SET title = ?, description = ? WHERE id = ?', [title, description, id]);
+    saveDatabase();
+    return { id, title, description };
+  } catch (error) {
+    console.error('Error updating project:', error);
+    throw error;
+  }
+});
+
 ipcMain.handle('delete-project', (event, id) => {
   try {
     // Also delete all tasks in this project

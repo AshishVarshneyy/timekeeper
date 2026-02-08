@@ -1,8 +1,11 @@
-import React from 'react';
-import { ArrowLeft, Edit2, Trash2, CheckCircle2, Circle, Link as LinkIcon, FileText } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft, Edit2, Trash2, CheckCircle2, Circle, Link as LinkIcon, FileText, Save, X } from 'lucide-react';
 import './ProjectDetailView.css';
 
-function ProjectDetailView({ project, tasks, onBack, onTaskUpdate, onTaskDelete, onTasksChange, onDeleteProject }) {
+function ProjectDetailView({ project, tasks, onBack, onTaskUpdate, onTaskDelete, onTasksChange, onDeleteProject, onUpdateProject }) {
+  const [isEditingProject, setIsEditingProject] = useState(false);
+  const [editedTitle, setEditedTitle] = useState(project.title);
+  const [editedDescription, setEditedDescription] = useState(project.description || '');
   const projectTasks = tasks.filter(t => t.project_id === project.id);
   const completedTasks = projectTasks.filter(t => t.completed);
   const activeTasks = projectTasks.filter(t => !t.completed);
@@ -48,6 +51,30 @@ function ProjectDetailView({ project, tasks, onBack, onTaskUpdate, onTaskDelete,
     window.electronAPI.openExternalLink(fullUrl);
   };
 
+  const handleSaveProject = async () => {
+    try {
+      await window.electronAPI.updateProject({
+        id: project.id,
+        title: editedTitle,
+        description: editedDescription
+      });
+      setIsEditingProject(false);
+      if (onUpdateProject) {
+        await onUpdateProject();
+      }
+      window.location.reload(); // Reload to show updated project
+    } catch (error) {
+      console.error('Error updating project:', error);
+      alert('Error updating project');
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setEditedTitle(project.title);
+    setEditedDescription(project.description || '');
+    setIsEditingProject(false);
+  };
+
   const handleDeleteProject = () => {
     if (window.confirm(`Are you sure you want to delete the project "${project.title}"? This will also delete all ${projectTasks.length} associated tasks.`)) {
       onDeleteProject(project.id);
@@ -61,15 +88,51 @@ function ProjectDetailView({ project, tasks, onBack, onTaskUpdate, onTaskDelete,
         <button className="back-btn" onClick={onBack}>
           <ArrowLeft size={20} /> Back to Projects
         </button>
-        <button className="delete-project-btn" onClick={handleDeleteProject}>
-          <Trash2 size={18} /> Delete Project
-        </button>
+        <div className="header-actions">
+          <button className="edit-project-btn" onClick={() => setIsEditingProject(!isEditingProject)}>
+            <Edit2 size={18} /> Edit Project
+          </button>
+          <button className="delete-project-btn" onClick={handleDeleteProject}>
+            <Trash2 size={18} /> Delete Project
+          </button>
+        </div>
       </div>
 
       <div className="project-info">
-        <h2 className="project-detail-title">{project.title}</h2>
-        {project.description && (
-          <p className="project-detail-description">{project.description}</p>
+        {isEditingProject ? (
+          <div className="project-edit-form">
+            <input
+              type="text"
+              value={editedTitle}
+              onChange={(e) => setEditedTitle(e.target.value)}
+              className="project-title-input"
+              placeholder="Project title"
+            />
+            <textarea
+              value={editedDescription}
+              onChange={(e) => setEditedDescription(e.target.value)}
+              className="project-description-input"
+              placeholder="Project description"
+              rows="3"
+            />
+            <div className="edit-actions">
+              <button className="save-project-btn" onClick={handleSaveProject}>
+                <Save size={16} /> Save
+              </button>
+              <button className="cancel-project-btn" onClick={handleCancelEdit}>
+                <X size={16} /> Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <h2 className="project-detail-title">{project.title}</h2>
+            {project.description ? (
+              <p className="project-detail-description">{project.description}</p>
+            ) : (
+              <p className="project-detail-description empty">No description</p>
+            )}
+          </>
         )}
         <div className="project-detail-stats">
           <span>{projectTasks.length} total tasks</span>

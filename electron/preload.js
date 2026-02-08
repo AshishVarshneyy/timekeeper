@@ -4,6 +4,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // Projects
   getProjects: () => ipcRenderer.invoke('get-projects'),
   createProject: (projectData) => ipcRenderer.invoke('create-project', projectData),
+  updateProject: (projectData) => ipcRenderer.invoke('update-project', projectData),
   getProject: (id) => ipcRenderer.invoke('get-project', id),
   deleteProject: (id) => ipcRenderer.invoke('delete-project', id),
   

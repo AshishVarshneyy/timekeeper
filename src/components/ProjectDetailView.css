@@ -286,3 +286,110 @@
 .delete-project-btn:hover {
   background: rgba(255, 69, 58, 0.1);
 }
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.edit-project-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid #0a84ff;
+  border-radius: 10px;
+  color: #0a84ff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.edit-project-btn:hover {
+  background: rgba(10, 132, 255, 0.1);
+}
+
+.project-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-title-input {
+  padding: 16px;
+  background: #2c2c2e;
+  border: 2px solid #0a84ff;
+  border-radius: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  font-family: inherit;
+}
+
+.project-title-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2);
+}
+
+.project-description-input {
+  padding: 16px;
+  background: #2c2c2e;
+  border: 2px solid #3a3a3c;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #ffffff;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.project-description-input:focus {
+  outline: none;
+  border-color: #0a84ff;
+  box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.2);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.save-project-btn,
+.cancel-project-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.save-project-btn {
+  background: #0a84ff;
+  color: #ffffff;
+}
+
+.save-project-btn:hover {
+  background: #0077ed;
+}
+
+.cancel-project-btn {
+  background: #2c2c2e;
+  color: #ffffff;
+  border: 1px solid #3a3a3c;
+}
+
+.cancel-project-btn:hover {
+  background: #3a3a3c;
+}
+
+.project-detail-description.empty {
+  color: #636366;
+  font-style: italic;
+}
